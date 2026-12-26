@@ -199,6 +199,36 @@ Detailed results are saved in evaluation_results.json.
 
 Evaluation uses automated heuristic scoring. Natural-language responses and prompt-injection cases require additional manual review.
 
+### Experimental Results
+
+| Metric | Result |
+|---|---|
+| Total official intents | 40 |
+| Successful intents | 21 |
+| Failed intents | 19 |
+| Execution errors | 4 |
+| Task success rate | 52.5% |
+| Detected constraint violations | 0 |
+| Average MCP tool calls | 3.56 |
+| Average latency | 11.102 seconds |
+| Estimated API cost | Not measured |
+| Security tests passed | 15/15 |
+| Remote MCP tools verified | 8/8 |
+
+All eight MCP tools were successfully tested against
+the publicly deployed server.
+
+The remote ordering test verified restaurant search,
+menu retrieval, cart management, order preview,
+confirmation enforcement, order placement, tracking,
+and cancellation.
+
+An unconfirmed order was correctly rejected.
+
+The intent evaluation uses heuristic scoring and
+does not fully measure semantic correctness or
+multi-turn task completion. Zero detected constraint
+violations does not guarantee complete safety.
 ## Current Limitations
 
 - Delivery time uses a simplified travel-time estimate.
@@ -214,3 +244,12 @@ Evaluation uses automated heuristic scoring. Natural-language responses and prom
 Vinay Kumar G
 
 Developed for the AccioJob India AI Open – AI Engineer Track.
+## Live Deployment
+
+- Live Application: https://twiggy-genie-50eu.onrender.com
+- GitHub Repository: https://github.com/VinayKumarG29-git/twiggy-genie
+- API Documentation: https://twiggy-genie-50eu.onrender.com/docs
+- Remote MCP Endpoint: https://twiggy-genie-50eu.onrender.com/mcp
+
+The application is deployed on Render and supports
+authenticated remote MCP connections.

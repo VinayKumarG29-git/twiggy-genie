@@ -5,7 +5,7 @@ import httpx
 from mcp import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
 
-BASE_URL = "http://127.0.0.1:8001"
+BASE_URL = "https://twiggy-genie-50eu.onrender.com"
 
 
 async def main():
