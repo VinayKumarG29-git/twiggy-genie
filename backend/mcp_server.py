@@ -1,3 +1,4 @@
+from mcp.server.transport_security import TransportSecuritySettings
 from mcp.server.fastmcp import FastMCP, Context
 from fastapi import HTTPException
 from fastapi.security import HTTPAuthorizationCredentials
@@ -9,7 +10,21 @@ mcp = FastMCP(
     "Twiggy Genie",
     stateless_http=True,
     json_response=True,
-    streamable_http_path="/mcp"
+    streamable_http_path="/mcp",
+    transport_security=TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=[
+            "127.0.0.1:*",
+            "localhost:*",
+            "twiggy-genie-50eu.onrender.com",
+            "twiggy-genie-50eu.onrender.com:*"
+        ],
+        allowed_origins=[
+            "http://127.0.0.1:*",
+            "http://localhost:*",
+            "https://twiggy-genie-50eu.onrender.com"
+        ]
+    )
 )
 
 
