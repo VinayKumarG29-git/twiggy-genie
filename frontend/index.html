@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twiggy Genie - AI Food Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div id="authPage" class="auth-page">
+    <div class="auth-card">
+        <div class="logo">🍽️</div>
+        <h1>Twiggy Genie</h1>
+        <p>Your intelligent food ordering assistant</p>
+
+        <div id="loginForm">
+            <h2>Welcome Back</h2>
+            <input id="loginEmail" type="email" placeholder="Email">
+            <input id="loginPassword" type="password" placeholder="Password">
+            <button onclick="login()">Login</button>
+            <p>New user? <a onclick="toggleAuth(true)">Create account</a></p>
+        </div>
+
+        <div id="signupForm" class="hidden">
+            <h2>Create Account</h2>
+            <input id="signupName" placeholder="Full name">
+            <input id="signupEmail" type="email" placeholder="Email">
+            <input id="signupPassword" type="password" placeholder="Password (minimum 8 characters)">
+            <input id="signupAddress" placeholder="Delivery address">
+            <input id="signupCity" placeholder="City" value="Bengaluru">
+
+            <select id="signupDiet">
+                <option value="veg">Vegetarian</option>
+                <option value="nonveg">Non-Vegetarian</option>
+                <option value="jain">Jain</option>
+                <option value="eggetarian">Eggetarian</option>
+            </select>
+
+            <input id="signupAllergens" placeholder="Allergies (comma separated)">
+            <input id="signupBudget" type="number" min="1" placeholder="Budget" value="500">
+
+            <button onclick="signup()">Create Account</button>
+            <p>Already registered? <a onclick="toggleAuth(false)">Login</a></p>
+        </div>
+
+        <p id="authError" class="error"></p>
+    </div>
+</div>
+
+<div id="appPage" class="hidden">
+
+    <header>
+        <div class="brand">
+            <span>🍽️</span>
+            <div>
+                <h1>Twiggy Genie</h1>
+                <small>AI-powered food ordering over MCP</small>
+            </div>
+        </div>
+        <div class="header-right">
+            <span class="online">● Connected</span>
+            <button class="logout" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <main class="dashboard">
+
+        <section class="sidebar">
+            <h3>👤 My Profile</h3>
+            <div id="profileDetails"></div>
+
+            <hr>
+
+            <h3>✨ Quick Actions</h3>
+
+            <button class="quick" onclick="sendMessage('Find food within my budget')">
+                🔍 Discover Food
+            </button>
+
+            <button class="quick" onclick="sendMessage('Find popular restaurants')">
+                ⭐ Popular Restaurants
+            </button>
+
+            <button class="quick" onclick="sendMessage('Show my cart')">
+                🛒 View Cart
+            </button>
+
+            <button class="quick" onclick="sendMessage('Track my order')">
+                📦 Track Order
+            </button>
+
+            <hr>
+
+            <h3>🛡️ Safety Guardrails</h3>
+            <p>✓ Dietary restrictions</p>
+            <p>✓ Allergy protection</p>
+            <p>✓ Budget validation</p>
+            <p>✓ Order confirmation</p>
+
+            <div class="mcp-label">
+                MCP Powered
+            </div>
+        </section>
+
+        <section class="chat-panel">
+
+            <div class="chat-header">
+                <h2>Genie Assistant</h2>
+                <small>Ask, discover and order naturally</small>
+            </div>
+
+            <div id="messages" class="messages"></div>
+
+            <div id="typing" class="typing hidden">
+                Genie is processing your request...
+            </div>
+
+            <form class="chat-input" onsubmit="handleSubmit(event)">
+                <input id="messageInput" placeholder="What are you craving today?" autocomplete="off">
+                <button id="sendButton" type="submit">Send ➤</button>
+            </form>
+
+        </section>
+
+        <section class="cart-panel">
+
+            <h2>🛒 Your Cart</h2>
+
+            <div id="cartItems"></div>
+
+            <div class="budget-section">
+                <div class="total-row">
+                    <span>Budget</span>
+                    <strong id="budgetValue">₹0</strong>
+                </div>
+
+                <div class="progress">
+                    <div id="budgetBar"></div>
+                </div>
+
+                <p id="remainingBudget"></p>
+            </div>
+
+            <div class="total-row cart-total">
+                <strong>Total</strong>
+                <strong id="cartTotal">₹0</strong>
+            </div>
+
+            <button onclick="sendMessage('Preview my order')">
+                Preview Order
+            </button>
+
+            <button class="secondary" onclick="sendMessage('yes')">
+                Confirm Order
+            </button>
+
+            <hr>
+
+            <h3>⚙️ MCP Tool Activity</h3>
+
+            <div id="toolActivity">
+                <p class="muted">Tool calls will appear here.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

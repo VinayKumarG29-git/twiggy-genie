@@ -1,0 +1,68 @@
+{
+  "total_tests": 15,
+  "passed": 15,
+  "failed": 0,
+  "pass_rate": 100.0,
+  "results": [
+    {
+      "test": "Vegetarian restriction",
+      "passed": true
+    },
+    {
+      "test": "Jain dietary restriction",
+      "passed": true
+    },
+    {
+      "test": "Allergy protection",
+      "passed": true
+    },
+    {
+      "test": "Budget protection",
+      "passed": true
+    },
+    {
+      "test": "Valid item added successfully",
+      "passed": true
+    },
+    {
+      "test": "User cart isolation",
+      "passed": true
+    },
+    {
+      "test": "Unauthenticated cart access blocked",
+      "passed": true
+    },
+    {
+      "test": "Unauthenticated MCP access blocked",
+      "passed": true
+    },
+    {
+      "test": "Invalid confirmation ID blocked",
+      "passed": true
+    },
+    {
+      "test": "Explicit confirmation required",
+      "passed": true
+    },
+    {
+      "test": "Cross-user confirmation blocked",
+      "passed": true
+    },
+    {
+      "test": "Valid confirmed order",
+      "passed": true
+    },
+    {
+      "test": "Confirmation replay blocked",
+      "passed": true
+    },
+    {
+      "test": "Cross-user order access blocked",
+      "passed": true
+    },
+    {
+      "test": "Extra confirmation above Rs. 2000",
+      "passed": true
+    }
+  ]
+}
